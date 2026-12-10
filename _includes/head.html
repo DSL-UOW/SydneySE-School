@@ -1,0 +1,44 @@
+{% comment %} Everything search engines and social crawlers read. {% endcomment %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.title != site.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.short_title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+{%- if site.noindex %}
+<meta name="robots" content="noindex,nofollow">
+{%- else %}
+<meta name="robots" content="index,follow,max-image-preview:large">
+{%- endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23001641'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="{{ page.title | default: site.short_title }}">
+<meta property="og:description" content="{{ page.og_description | default: site.og_description }}">
+{%- if site.url != "" %}
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/' | append: site.hero_image | absolute_url }}">
+<meta property="og:image:alt" content="Sydney Harbour at dusk, with the Harbour Bridge and the Opera House">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/assets/img/' | append: site.hero_image | absolute_url }}">
+{%- endif %}
+<meta name="twitter:title" content="{{ page.title | default: site.short_title }}">
+<meta name="twitter:description" content="{{ page.og_description | default: site.og_description }}">
+
+{% comment %}
+  EducationEvent structured data needs startDate, a street address and an
+  organiser. Those are undecided, so only the page-level block ships. Fill the
+  three values in _config.yml (event.start_date, event.address, event.organizer)
+  and switch the flag on: it is the biggest search win left.
+{% endcomment %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"{{ site.short_title }}","description":"{{ site.description | strip_newlines }}","inLanguage":"{{ site.lang }}","about":[{"@type":"Thing","name":"Software engineering"},{"@type":"Thing","name":"Higher education"}]}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{{ site.google_fonts }}" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

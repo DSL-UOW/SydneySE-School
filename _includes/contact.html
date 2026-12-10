@@ -1,0 +1,42 @@
+{%- assign c = site.data.contact %}
+{%- assign n_logos = c.supporters | size %}
+{%- assign n_people = site.data.committee | size %}
+<section class="band" id="contact">
+  <div class="in">
+    <div class="eyebrow" style="color:rgba(255,255,255,.6)">{{ c.text.eyebrow }}</div>
+    <div class="band-top">
+      <div>
+        <h2>{{ c.text.heading }}</h2>
+        <p style="max-width:44ch;margin-top:14px">{{ c.text.body }}</p>
+        {%- if c.text.cta != "" and site.email != "" %}
+        <a class="btn btn-accent" href="{{ c.text.cta }}" style="margin-top:20px">Write to the organisers<span class="chev" aria-hidden="true"></span></a>
+        {%- endif %}
+      </div>
+      {%- if n_logos > 0 %}
+      <div>
+        <div class="band-grid">
+          {%- for logo in c.supporters %}
+          <div class="logo-box">{{ logo.label }}</div>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+
+    <hr class="rule" style="background:rgba(255,255,255,.18);margin:52px 0 0">
+    <h2 style="margin-top:44px;font-size:clamp(24px,2.4vw,32px)">{{ c.text.committee_heading }}</h2>
+    {%- if n_people == 0 %}
+    <p style="margin-top:12px">To be announced</p>
+    {%- else %}
+    <div class="commit">
+      {%- for person in site.data.committee %}
+      <div class="person">
+        {%- if person.role != "" %}<div class="role">{{ person.role }}</div>{% endif %}
+        <div class="nm">{{ person.name }}</div>
+        {%- if person.affiliation != "" %}<div class="aff">{{ person.affiliation }}</div>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

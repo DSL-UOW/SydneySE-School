@@ -1,0 +1,35 @@
+/* Additions made for the Jekyll site. They live here, not in main.css, because
+   main.css is generated from the mockup by scripts/extract_mockup.py and any
+   hand edit to it is lost the next time that script runs. */
+
+/* `hidden` must beat any component's own display value. Kept global: an element
+   carrying the hidden attribute must never render, whatever class it has. */
+[hidden]{display:none!important}
+
+/* A page with no hero photo has nothing dark behind the header, so the
+   transparent overlay would put white links on a pale background. */
+.no-hero .topzone{background:var(--navy)}
+
+/* Pending-detail grid: the Registration and Funding awards sections list what
+   is not yet confirmed. Label above value, hairline separators, no fill. */
+.kv-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(34px,4vw,52px);border-top:1px solid var(--rule)}
+.kv{padding:24px 24px 26px 0;border-right:1px solid var(--rule)}
+.kv:last-child{border-right:0}
+.kv .k{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.kv .v{font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--navy)}
+@media (max-width:900px){
+  .kv-grid{grid-template-columns:repeat(2,1fr)}
+  .kv{border-bottom:1px solid var(--rule);padding-left:0}
+  .kv:nth-child(2n){border-right:0}
+}
+@media (max-width:560px){
+  .kv-grid{grid-template-columns:1fr}
+  .kv{border-right:0;padding:20px 0 22px}
+}
+
+/* Venue map. The iframe keeps the figure's footprint, and a tag makes clear the
+   venue is still pending so nobody reads the city view as the confirmed site. */
+.venue-map{position:relative;margin:0}
+.venue-map iframe{display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:var(--radius);background:var(--shade)}
+.venue-map .map-tag{position:absolute;left:14px;top:14px;background:var(--navy);color:#fff;font-family:var(--sans);font-size:13px;line-height:1;padding:9px 12px;border-radius:6px;pointer-events:none}
+@media (max-width:720px){.venue-map .map-tag{top:10px;left:10px;font-size:12px;padding:8px 10px}}

@@ -1,0 +1,28 @@
+<div class="topzone" id="topzone">
+  <div class="utility">
+    <div class="in">
+      <span class="org">{{ site.title }} <span>&nbsp;·&nbsp; {{ site.year }}</span></span>
+      <a href="{{ '/#venue' | relative_url }}">Location</a>
+      <a href="{{ '/#contact' | relative_url }}">Contact</a>
+    </div>
+  </div>
+  <header class="site-header" id="siteHeader">
+    <div class="in">
+      <a class="brand" href="{{ '/' | relative_url }}#top">
+        <span class="mark" aria-hidden="true">S</span>
+        <span class="txt">{{ site.brand_line1 }}<br>{{ site.brand_line2 }}<small>{{ site.brand_note }}</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        {%- for item in site.data.nav %}
+        <a href="{{ '/' | relative_url }}{{ item.href }}">{{ item.label }}</a>
+        {%- endfor %}
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-accent" href="{{ '/' | relative_url }}#registration">Registration<span class="chev" aria-hidden="true"></span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>

@@ -1,0 +1,36 @@
+{%- assign a = site.data.about %}
+<section class="sec" id="about">
+  <div class="in">
+    <div class="eyebrow">{{ a.eyebrow }}</div>
+    <div class="split">
+      <div class="lead">
+        <h2>{{ a.heading }}</h2>
+      </div>
+      <div class="body">
+        {%- if a.lede and a.lede != "" %}<p class="lede">{{ a.lede }}</p>{% endif %}
+        {%- for p in a.paragraphs %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- assign n_audience = site.data.audience | size %}
+    {%- if n_audience > 0 %}
+    <div class="who">
+      <div class="eyebrow">{{ a.audience_eyebrow }}</div>
+      <div class="aud-grid">
+        {%- for item in site.data.audience %}
+        <div class="aud">
+          <div class="num">{{ item.number }}</div>
+          <div>
+            <h3>{{ item.title }}</h3>
+            {%- if item.text != "" %}
+            <p>{{ item.text }}</p>
+            {%- endif %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,35 @@
+# Site metadata. Text that appears on the page lives in _data/, not here,
+# except the few values reused by the <head> and the footer.
+title: Sydney Summer School in Software Engineering
+short_title: Sydney Summer School in Software Engineering 2027
+year: 2027
+brand_line1: Summer School
+brand_line2: in Software Engineering
+brand_note: Details to be announced
+description: A summer school in software engineering. Dates, venue, registration and funding awards to be announced.
+og_description: A summer school in software engineering. Dates, venue, registration and funding awards to be announced.
+lang: en-AU
+# Nothing on this site is confirmed yet, so it asks search engines to stay away.
+# Set to false once real dates, venue and registration text are in place.
+noindex: true
+theme_color: "#001641"
+email: ""   # no contact address until the organisers give one; the footer link hides while this is empty
+
+# GitHub Pages project site. Every asset and nav link goes through relative_url,
+# so the sub-path works. Change both lines if the site gets its own domain.
+url: "https://dsl-uow.github.io"
+baseurl: "/SydneySE-School"
+
+google_fonts: "family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap"
+hero_image: hero.jpg
+
+markdown: kramdown
+plugins: []
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - Makefile
+  - README.md
+  - scripts
+  - screenshots
+  - vendor

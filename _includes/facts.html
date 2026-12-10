@@ -1,0 +1,12 @@
+<div class="facts-wrap" id="details">
+  <div class="facts">
+    <div class="facts-in">
+      {%- for f in site.data.facts %}
+      <div class="fact">
+        <div class="k">{{ f.label }}</div>
+        <div class="v">{{ f.value }}{% if f.note %}<em>{{ f.note }}</em>{% endif %}</div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</div>

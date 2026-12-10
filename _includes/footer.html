@@ -1,0 +1,41 @@
+<footer>
+  <div class="in">
+    <div class="f-top">
+      <div>
+        <div class="f-brand">{{ site.title }}<small>Details to be announced</small></div>
+      </div>
+      <div>
+        <h2 class="f-head">The school</h2>
+        <ul>
+          <li><a href="{{ '/#about' | relative_url }}">About</a></li>
+          <li><a href="{{ '/#registration' | relative_url }}">Registration</a></li>
+          <li><a href="{{ '/#awards' | relative_url }}">Funding awards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-head">Plan your visit</h2>
+        <ul>
+          <li><a href="{{ '/#venue' | relative_url }}">Venue</a></li>
+          <li><a href="{{ '/#venue' | relative_url }}">Getting there</a></li>
+          <li><a href="{{ '/#details' | relative_url }}">Key details</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-head">Contact</h2>
+        <ul>
+          {%- if site.email != "" %}
+          <li><a href="mailto:{{ site.email }}">Email the organisers</a></li>
+          {%- else %}
+          <li>To be announced</li>
+          {%- endif %}
+          <li><a href="{{ '/#contact' | relative_url }}">Supporters</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© {{ site.year }} {{ site.title }}</span>
+      <span>Design preview for review</span>
+    </div>
+    <p class="credit">Photograph: Sydney Harbour by Kgbo, CC BY-SA 4.0, via Wikimedia Commons. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+  </div>
+</footer>

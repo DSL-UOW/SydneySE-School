@@ -1,0 +1,22 @@
+{%- assign w = site.data.awards %}
+<section class="sec" id="awards">
+  <div class="in">
+    <div class="eyebrow">{{ w.text.eyebrow }}</div>
+    <div class="split">
+      <div class="lead">
+        <h2>{{ w.text.heading }}</h2>
+      </div>
+      <div class="body">
+        {%- if w.text.intro != "" %}<p class="lede">{{ w.text.intro }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="kv-grid">
+      {%- for item in w.items %}
+      <div class="kv">
+        <div class="k">{{ item.label }}</div>
+        <div class="v">{{ item.value }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

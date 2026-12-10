@@ -1,0 +1,17 @@
+{%- assign home = site.data.home %}
+<section class="hero">
+  <img class="hero-img" src="{{ '/assets/img/' | append: site.hero_image | relative_url }}" alt="Sydney Harbour at dusk, with the Harbour Bridge and the Opera House" width="3840" height="2001">
+  <div class="hero-grad"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>{{ home.pill }}</span>
+      <h1>{{ home.title }}</h1>
+      <p>{{ home.intro }}</p>
+      <div class="hero-cta">
+        {%- for c in home.ctas %}
+        <a class="btn btn-{{ c.style }}" href="{{ '/' | relative_url }}{{ c.href }}">{{ c.label }}{% if c.style == 'accent' %}<span class="chev" aria-hidden="true"></span>{% endif %}</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>

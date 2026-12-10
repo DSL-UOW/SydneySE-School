@@ -1,0 +1,13 @@
+# Supporters band: four logo slots, all pending.
+text:
+  eyebrow: Supporters
+  heading: Supporters
+  body: Information for supporters is to be announced.
+  cta: ''
+  cta_label: To be announced
+  committee_heading: Organising committee
+supporters:
+- {label: To be announced}
+- {label: To be announced}
+- {label: To be announced}
+- {label: To be announced}

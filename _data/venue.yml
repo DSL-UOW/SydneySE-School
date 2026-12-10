@@ -1,0 +1,17 @@
+# Venue. No host or address is announced, so the map is city-level with no marker
+# and is labelled as pending. Swap `map_embed` for a marker bbox once the venue
+# is known. The travel rows are layout only: fill `icon`, `title` and `text` when
+# the organisers publish how to get there.
+text:
+  eyebrow: Venue
+  heading: Venue
+  intro: The venue is to be announced.
+  address_label: Address
+  address: To be announced
+  map_embed: "https://www.openstreetmap.org/export/embed.html?bbox=151.1857%2C-33.8850%2C151.2357%2C-33.8550&layer=mapnik"
+  map_title: Map of the Sydney central business district
+  map_label: Venue to be announced
+travel:
+- {icon: '', title: To be announced, text: ''}
+- {icon: '', title: To be announced, text: ''}
+- {icon: '', title: To be announced, text: ''}

@@ -1,0 +1,35 @@
+{%- assign v = site.data.venue %}
+{%- assign n_travel = v.travel | size %}
+<section class="sec venue" id="venue">
+  <div class="in">
+    <div class="eyebrow">{{ v.text.eyebrow }}</div>
+    <div class="venue-grid">
+      <div>
+        <h2 style="margin-bottom:18px">{{ v.text.heading }}</h2>
+        <p style="max-width:52ch">{{ v.text.intro }}</p>
+        <p style="max-width:52ch"><strong style="color:var(--ink);font-weight:500">{{ v.text.address_label }}:</strong> {{ v.text.address }}</p>
+      </div>
+      <figure class="venue-fig venue-map">
+        {%- if v.text.map_embed != "" %}
+        <iframe src="{{ v.text.map_embed }}" title="{{ v.text.map_title }}" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        {%- if v.text.map_label != "" %}
+        <span class="map-tag">{{ v.text.map_label }}</span>
+        {%- endif %}
+        {%- endif %}
+        <figcaption>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</figcaption>
+      </figure>
+    </div>
+    {%- if n_travel > 0 %}
+    <hr class="rule" style="margin:44px 0 0">
+    <div class="travel">
+      {%- for t in v.travel %}
+      <div class="row">
+        <div class="ic" aria-hidden="true">{{ t.icon }}</div>
+        <div><h3>{{ t.title }}</h3>{% if t.text != "" %}<p>{{ t.text }}</p>{% endif %}</div>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

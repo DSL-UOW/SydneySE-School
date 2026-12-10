@@ -1,0 +1,15 @@
+# Registration. Nothing about this event is confirmed, so every value is a
+# placeholder. Replace a `value` with real text and the page updates on rebuild.
+text:
+  eyebrow: Registration
+  heading: Registration
+  intro: How to register, and when registration opens and closes, will be published here. Details to be announced.
+items:
+- label: Registration opens
+  value: To be announced
+- label: Registration closes
+  value: To be announced
+- label: Fee
+  value: To be announced
+- label: How to register
+  value: To be announced

@@ -1,0 +1,13 @@
+# Hero: pill, title, intro, call-to-action buttons.
+# The only claim kept is that this is a summer school in software engineering,
+# which comes from Hoa's email. Everything else is pending.
+pill: To be announced
+title: Sydney Summer School in Software Engineering
+intro: A summer school in software engineering. Dates, venue, registration and funding awards to be announced.
+ctas:
+- label: Funding awards
+  href: '#awards'
+  style: accent
+- label: About the school
+  href: '#about'
+  style: ghost

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+<a class="skip" href="#main">Skip to main content</a>
+
+{% include header.html %}
+
+<main id="main">
+<span id="top"></span>
+{{ content }}
+</main>
+
+{% include footer.html %}
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

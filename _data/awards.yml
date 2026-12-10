@@ -1,0 +1,16 @@
+# Funding awards. The organisers have confirmed that funding awards exist and
+# that applications will be handled on this site, but not the terms. Every value
+# stays a placeholder until they write the terms themselves.
+text:
+  eyebrow: Funding awards
+  heading: Funding awards
+  intro: Applications for our funding awards will be published here. Details to be announced.
+items:
+- label: Who can apply
+  value: To be announced
+- label: Award value
+  value: To be announced
+- label: How to apply
+  value: To be announced
+- label: Applications close
+  value: To be announced
