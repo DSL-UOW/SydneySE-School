@@ -1,11 +1,15 @@
 # Header links. label = visible text, href = in-page anchor.
 - label: About
   href: '#about'
+- label: Venue
+  href: '#venue'
+- label: Programme
+  href: '#programme'
 - label: Registration
   href: '#registration'
 - label: Awards
   href: '#awards'
-- label: Venue
-  href: '#venue'
+- label: Hackathon
+  href: '#hackathon'
 - label: Contact
   href: '#contact'

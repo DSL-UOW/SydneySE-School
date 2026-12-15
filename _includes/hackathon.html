@@ -1,0 +1,31 @@
+{%- assign h = site.data.content.hackathon %}
+<section class="sec" id="hackathon" style="background:var(--white)">
+  <div class="in">
+    <hr class="sec-rule">
+    <div class="split">
+      <div class="lead">
+        <h2>{{ h.title.text }}</h2>
+      </div>
+      <div class="body">
+        <div class="quest">
+          <div class="quest-k">The main quest</div>
+          <p>{{ h.quest.text }}</p>
+        </div>
+
+        <div class="list-block">
+          <h3>How it runs</h3>
+          <ul class="facts-list">
+            {%- for f in h.facts %}
+            <li>
+              <span class="k">{{ f.k }}</span>
+              <span class="v">{{ f.v }}</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+
+        <p class="fine">{{ h.fine.text }}</p>
+      </div>
+    </div>
+  </div>
+</section>

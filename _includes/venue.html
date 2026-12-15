@@ -1,35 +1,29 @@
-{%- assign v = site.data.venue %}
-{%- assign n_travel = v.travel | size %}
+{%- assign v = site.data.content.venue %}
 <section class="sec venue" id="venue">
   <div class="in">
-    <div class="eyebrow">{{ v.text.eyebrow }}</div>
-    <div class="venue-grid">
-      <div>
-        <h2 style="margin-bottom:18px">{{ v.text.heading }}</h2>
-        <p style="max-width:52ch">{{ v.text.intro }}</p>
-        <p style="max-width:52ch"><strong style="color:var(--ink);font-weight:500">{{ v.text.address_label }}:</strong> {{ v.text.address }}</p>
+    <hr class="sec-rule">
+    <div class="split">
+      <div class="lead">
+        <h2>Dates and venue</h2>
       </div>
-      <figure class="venue-fig venue-map">
-        {%- if v.text.map_embed != "" %}
-        <iframe src="{{ v.text.map_embed }}" title="{{ v.text.map_title }}" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
-        {%- if v.text.map_label != "" %}
-        <span class="map-tag">{{ v.text.map_label }}</span>
-        {%- endif %}
-        {%- endif %}
-        <figcaption>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</figcaption>
-      </figure>
-    </div>
-    {%- if n_travel > 0 %}
-    <hr class="rule" style="margin:44px 0 0">
-    <div class="travel">
-      {%- for t in v.travel %}
-      <div class="row">
-        <div class="ic" aria-hidden="true">{{ t.icon }}</div>
-        <div><h3>{{ t.title }}</h3>{% if t.text != "" %}<p>{{ t.text }}</p>{% endif %}</div>
+      <div class="body">
+        <ol class="timeline">
+          {%- for d in v.days %}
+          <li class="tl">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <span class="tl-day">Day {{ forloop.index }}</span>
+            <div class="tl-date">{{ d.date }}</div>
+            <div class="tl-venue">{{ d.venue }}</div>
+            {%- if d.map != "" %}
+            <a class="tl-map" href="{{ d.map }}" target="_blank" rel="noopener noreferrer">See it on map<svg class="ico-ext" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 8.5v3.5a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.5h4v4M13.5 2.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            {%- endif %}
+            {%- if d.detail != "" %}
+            <p class="tl-detail">{{ d.detail }}</p>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ol>
       </div>
-      {%- endfor %}
     </div>
-    {%- endif %}
   </div>
 </section>

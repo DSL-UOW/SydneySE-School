@@ -10,5 +10,45 @@
   "page": "https://commons.wikimedia.org/wiki/File:Outreachy_organizers_celebrate_1,000_interns_at_FOSDEM_2024_01.jpg",
   "lic": "CC BY-SA 4.0",
   "artist": "Jwf"
+ },
+ "people/james-zheng.jpg": {
+  "page": "https://jamesxizheng.github.io/",
+  "note": "Public profile photo from the personal site of James (Xi) Zheng."
+ },
+ "people/xiao-cheng.jpg": {
+  "page": "https://jumormt.github.io/",
+  "note": "Public avatar from the personal site of Xiao Cheng."
+ },
+ "people/yongqiang-tian.jpg": {
+  "page": "https://yqtian.com/",
+  "note": "Public profile photo from the personal site of Yongqiang Tian."
+ },
+ "people/guoxin-su.jpg": {
+  "page": "https://scholars.uow.edu.au/guoxin-su",
+  "note": "UOW Scholars profile photo."
+ },
+ "people/hoa-khanh-dam.jpg": {
+  "page": "https://scholars.uow.edu.au/hoa-khanh-dam",
+  "note": "UOW Scholars profile photo."
+ },
+ "people/hong-jin-kang.jpg": {
+  "page": "https://profiles.sydney.edu.au/hongjin.kang",
+  "note": "University of Sydney profile photo."
+ },
+ "people/james-hoang.jpg": {
+  "page": "https://hvdthong.github.io/",
+  "note": "Public profile photo from the personal site of James Hoang."
+ },
+ "sponsors/usyd.svg": {
+  "page": "https://www.sydney.edu.au/",
+  "note": "University of Sydney logo, from the university website."
+ },
+ "sponsors/uow.svg": {
+  "page": "https://www.uow.edu.au/",
+  "note": "University of Wollongong logo, from the university website."
+ },
+ "sponsors/sigsoft.png": {
+  "page": "https://www2.sigsoft.org/",
+  "note": "ACM SIGSOFT logo, from the SIGSOFT website."
  }
 }

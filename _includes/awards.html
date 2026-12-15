@@ -1,22 +1,77 @@
-{%- assign w = site.data.awards %}
+{%- assign w = site.data.content.awards %}
 <section class="sec" id="awards">
   <div class="in">
-    <div class="eyebrow">{{ w.text.eyebrow }}</div>
+    <hr class="sec-rule">
     <div class="split">
       <div class="lead">
-        <h2>{{ w.text.heading }}</h2>
+        <h2>Participation awards</h2>
       </div>
       <div class="body">
-        {%- if w.text.intro != "" %}<p class="lede">{{ w.text.intro }}</p>{% endif %}
+        <div class="award-grid">
+          {%- for t in w.types %}
+          <div class="award-card">
+            <div class="award-name">{{ t.name }}</div>
+            <div class="award-amt">{{ t.amount }}</div>
+          </div>
+          {%- endfor %}
+        </div>
+
+        <div class="list-block">
+          <h3>Who can apply</h3>
+          <ul class="facts-list">
+            <li>
+              <span class="k">Eligibility</span>
+              <span class="v">{{ w.eligibility }}</span>
+            </li>
+            <li>
+              <span class="k">Priority for flight support</span>
+              <span class="v">{{ w.priority }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="list-block">
+          <h3>How to apply</h3>
+          <p class="apply-text">{{ w.apply_text }}</p>
+        </div>
+
+        <div class="list-block">
+          <h3>Dates and limits</h3>
+          <ul class="facts-list">
+            <li>
+              <span class="k">Application deadline</span>
+              <span class="v is-tba">{{ w.deadline.value }}</span>
+            </li>
+            <li>
+              <span class="k">Award notification</span>
+              <span class="v is-tba">{{ w.notification.value }}</span>
+              {%- if w.notification.note != "" %}
+              <span class="note">{{ w.notification.note }}</span>
+              {%- endif %}
+            </li>
+            <li>
+              <span class="k">Award caps</span>
+              <span class="v is-tba">{{ w.caps.value }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="list-block">
+          <h3>Selection and reimbursement</h3>
+          <ul class="facts-list">
+            <li>
+              <span class="k">Selection criteria</span>
+              <span class="v">{{ w.criteria }}</span>
+            </li>
+            <li>
+              <span class="k">Reimbursement</span>
+              <span class="v">{{ w.reimbursement }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="fine"><strong>Supported by ACM SIGSOFT:</strong> {{ w.sigsoft }}</p>
       </div>
-    </div>
-    <div class="kv-grid">
-      {%- for item in w.items %}
-      <div class="kv">
-        <div class="k">{{ item.label }}</div>
-        <div class="v">{{ item.value }}</div>
-      </div>
-      {%- endfor %}
     </div>
   </div>
 </section>

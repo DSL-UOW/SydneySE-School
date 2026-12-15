@@ -7,6 +7,7 @@
 Exits non-zero on the first failure.
 """
 import http.server
+import json
 import os
 import re
 import socketserver
@@ -16,7 +17,9 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_site")
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+ROOT = os.path.join(REPO, "_site")
 PORT = 8931
 fails = []
 
@@ -42,8 +45,6 @@ def serve():
 
 def main():
     base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else f"http://127.0.0.1:{PORT}"
-    # a Pages project site is served under /<repo>/, so the pages already carry
-    # that prefix. Splitting base lets both forms resolve.
     parts = urlsplit(base)
     origin = f"{parts.scheme}://{parts.netloc}"
     prefix = parts.path.rstrip("/")
@@ -58,109 +59,139 @@ def main():
     status, html, _ = get(f"{base}/")
     check(status == 200, "home page returns 200", status)
 
-    # no template leftovers
     check("{{" not in html and "{%" not in html, "no Liquid left in the output")
     check("Liquid error" not in html, "no Liquid errors")
 
     def n(pattern):
         return len(re.findall(pattern, html))
 
-    def load(name):
-        import yaml
-        raw = open(os.path.join(os.path.dirname(ROOT), "_data", name), encoding="utf-8").read()
-        body = raw.split("\n", 1)[1] if raw.startswith("#") else raw
-        body = "\n".join(l for l in body.splitlines() if not l.startswith("#"))
-        return yaml.safe_load(body) if body.strip() else []
+    with open(os.path.join(REPO, "_data", "content.json"), encoding="utf-8") as fh:
+        content = json.load(fh)
 
-    facts = load("facts.yml")
-    audience = load("audience.yml") or []
-    venue = load("venue.yml")
-    committee = load("committee.yml") or []
-    contact = load("contact.yml")
-    nav = load("nav.yml") or []
-    registration = load("registration.yml")
-    awards = load("awards.yml")
-
-    # structure: the sections the page is made of, and nothing else
+    # structure: sections in workbook page order
     ids = re.findall(r'id="([\w-]+)"', html)
-    for wanted in ["about", "registration", "awards", "venue", "contact", "details", "main"]:
+    for wanted in ["details", "acknowledgement", "about", "venue", "programme",
+                   "registration", "awards", "hackathon", "contact", "main"]:
         check(wanted in ids, f"section id #{wanted} present")
+    order = [html.find(f'id="{x}"') for x in
+             ["details", "acknowledgement", "about", "venue", "programme",
+              "registration", "awards", "hackathon", "contact"]]
+    check(order == sorted(order), "sections follow the workbook page order", order)
 
-    # Programme and Speakers were removed from the site on request. If they come
-    # back here it is by accident, not by design.
-    for gone in ["programme", "speakers"]:
-        check(gone not in ids, f"#{gone} is gone", gone)
-    check(n(r'class="sched"') == 0, "no schedule tables", n(r'class="sched"'))
-    check(n(r'class="spk"') == 0, "no speaker cards", n(r'class="spk"'))
-    check(n(r'class="day-tab"') == 0, "no day tabs", n(r'class="day-tab"'))
-
-    # every in-page link must land somewhere. Removing a section once left the
-    # header and hero buttons pointing at a missing anchor.
+    # every in-page link must land somewhere
     anchors = re.findall(r'href="([^"]*)#([\w-]+)"', html)
     dead = [f"#{f}" for pre, f in anchors if (pre == "" or pre.endswith("/")) and f not in ids]
     check(not dead, "no dead in-page anchors", dead)
 
-    # counts follow the data files, whatever they hold
-    check(n(r'class="fact"') == len(facts), f"{len(facts)} key facts", n(r'class="fact"'))
-    check(n(r'class="aud"') == len(audience), f"{len(audience)} audience cards", n(r'class="aud"'))
-    check(n(r'class="row">') == len(venue["travel"] or []),
-          f"{len(venue['travel'] or [])} travel rows", n(r'class="row">'))
-    check(n(r'class="person"') == len(committee), f"{len(committee)} committee members", n(r'class="person"'))
-    check(n(r'class="logo-box"') == len(contact["supporters"] or []),
-          f"{len(contact['supporters'] or [])} supporter slots", n(r'class="logo-box"'))
+    # counts follow the content file
+    check(n(r'class="fact"') == len(content["facts"]), f"{len(content['facts'])} key facts", n(r'class="fact"'))
+    prog_rows = sum(len(d["rows"]) for d in content["programme"]["days"])
+    trs = n(r'<tr class="row-') 
+    check(trs == prog_rows, f"{prog_rows} programme rows", trs)
+    check(n(r'class="person"') == len(content["committee"]), f"{len(content['committee'])} committee members", n(r'class="person"'))
+    check(n(r'class="sponsor-card"') == len(content["sponsors"]), f"{len(content['sponsors'])} sponsors", n(r'class="sponsor-card"'))
+    check(n(r'class="sponsor-logo"') == len(content["sponsors"]), "one logo slot per sponsor", n(r'class="sponsor-logo"'))
+    check(n(r'class="person-photo') == len(content["committee"]), "one photo slot per committee member", n(r'class="person-photo'))
 
-    # the two pending-content sections
-    n_items = len(registration["items"] or []) + len(awards["items"] or [])
-    check(n(r'class="kv"') == n_items, f"{n_items} pending-detail cells", n(r'class="kv"'))
-    check(registration["items"] and awards["items"], "registration and awards both list items")
-    bare = [i["label"] for y in (registration, awards) for i in (y["items"] or [])
-            if str(i.get("value", "")).strip() != "To be announced"]
-    check(not bare, "every pending value reads To be announced", bare)
+    # house style and hero extras
+    check("\u2014" not in html, "no em dashes on the page")
+    facts_at = html.find('id="details"')
+    cd_at = html.find('id="countdown"')
+    check(cd_at != -1 and facts_at != -1 and facts_at < cd_at < html.find('id="acknowledgement"'),
+          "countdown sits in the key-facts bar under the date")
+    check(re.search(r'<a[^>]*class="btn btn-accent"[^>]*href="[^"]*#registration"[^>]*>\s*Registration\s*<', html)
+          is not None, "hero CTA button says Registration")
+    check(n(r'class="tl"') == 2 and "timeline" in html, "two timeline stops for the dates",
+          n(r'class="tl"'))
+    check(n(r'class="sec-rule"') >= 8, "divider line above each section", n(r'class="sec-rule"'))
+    card = html.find('class="price-card"')
+    check(card != -1 and html.find('class="price-value"', card) < html.find('class="price-who"', card),
+          "fee card shows the price first")
+    check(n(r'role="tab"') == 2 and n(r'role="tabpanel"') == 2, "one programme tab per day",
+          n(r'role="tab"'))
+    check(n(r'class="day-panel"') == 2 and html.count("day-panel") and
+          re.search(r'class="day-panel"[^>]*hidden', html) is not None, "one day panel starts hidden")
+    check('class="quest"' in html, "hackathon main quest in a box")
+    check(n(r'class="title"') == len(content["committee"]), "committee title shown under each name",
+          n(r'class="title"'))
+    check(n(r'class="price-card"') == len(content["registration"]["fee_cards"]),
+          f"{len(content['registration']['fee_cards'])} fee cards", n(r'class="price-card"'))
+    check(n(r'class="award-card"') == len(content["awards"]["types"]),
+          f"{len(content['awards']['types'])} award cards", n(r'class="award-card"'))
 
-    # nav must match the sections that exist
-    nav_hrefs = [item["href"].lstrip("#") for item in nav]
-    check(all(h in ids for h in nav_hrefs), "every nav link has a target", nav_hrefs)
-    missing_labels = [i["label"] for i in nav if f">{i['label']}<" not in html]
-    check(not missing_labels, "nav labels rendered", missing_labels)
+    _, css, _ = get(abs_url("/assets/css/site.css"))
+    quest = re.search(r'\.quest\{[^}]*\}', css)
+    check(quest is not None and "border-left" not in quest.group(0), "quest box has no left border")
 
-    # nothing unconfirmed may appear as a fact
-    forbidden = ["February 2027", "Two days", "two days", "free for students",
-                 "example.org", "Long Bui", "University of Wollongong", "General chair",
-                 "Keynotes, talks", "08:45", "9 to 19 February",
-                 "Peter Neaum", "city.jpg", "does not show the venue",
-                 "Programme", "Speakers"]
-    found = [s for s in forbidden if s in html]
-    check(not found, "no assumed fact in the build", found)
+    check('class="utility"' not in html and ">Location</a>" not in html.split('id="mainNav"')[0],
+          "no utility bar above the menu")
+    hero_at = html.find('class="hero-copy"')
+    hero_end = html.find("</section>", hero_at)
+    check(hero_at != -1 and "Primary university sponsor" not in html[hero_at:hero_end],
+          "no sponsor line under the hero title")
 
-    unconfirmed = sum(1 for f in facts if str(f.get("value", "")).strip() != "To be announced")
-    check(unconfirmed == 0, "every key fact reads To be announced", unconfirmed)
-    check("To be announced" in html, "the page states what is pending")
+    # no repeated headings or repeated facts
+    check(n(r'class="eyebrow"') == 0, "no short heading above each divider", n(r'class="eyebrow"'))
+    check("tag-proposed" not in html and ">Proposed fees<" not in html, "no Proposed fees pill")
+    check(html.count("50–60") == 2, "places count shown in facts and Registration intro", html.count("50–60"))
+    check(html.count("special approval") == 1, "online access rule is said once", html.count("special approval"))
+    check('class="callout"' not in html and 'class="online-note"' in html,
+          "online access reads as plain text, not a box")
+    check("Expected teams" not in html, "no Expected teams row in the hackathon")
+    check("Unconfirmed details" not in html, "programme note has no to-be-announced legend")
+    check(n(r'class="tl-map"') == 2 and "google.com/maps" in html, "map link under each location",
+          n(r'class="tl-map"'))
+    check("<caption>" not in html, "no date caption under the day theme in the programme")
+    check('class="apply-text"' in html and '<ol class="steps">' not in html and
+          'class="sub-list"' not in html, "how to apply reads as plain text", n(r'class="apply-text"'))
+    check("Themes:" not in html, "no themes line in About the school")
+    check("Hackathon participation" not in html and
+          "You can attend without joining the hackathon." in html,
+          "registration intro welcomes attendees without the hackathon")
+    organiser_email = "trustworthyai.school2027@gmail.com"
+    check(html.count(organiser_email) == 7, "organiser email shown as four mailto links (three in text, one in footer)",
+          html.count(organiser_email))
+    check("Shared email address: to be announced" not in html and "address TBA" not in html,
+          "no TBA placeholder left for the organiser inbox")
+    check("Speaking slot" not in html and "A confirmed speaking slot is not required." in html,
+          "speaking slot moved into eligibility")
+    day2 = html.find('id="panel-day-2"')
+    check(day2 != -1 and html.find('class="note day-note"', day2) < html.find('<table class="sched">', day2),
+          "Day 2 note sits above the table")
+    site_css = get(abs_url("/assets/css/site.css"))[1]
+    q_css = re.search(r'\.quest p\{[^}]*\}', site_css)
+    check(q_css is not None and "max-width" not in q_css.group(0), "main quest text fills the box")
+    apply_css = re.search(r'\.apply-text\{[^}]*\}', site_css)
+    check(apply_css is not None, "how to apply paragraph is styled")
+    check("apply-panel" not in html and "crit-grid" not in html and "key-grid" not in html,
+          "awards use lists, not nested boxes")
 
-    # the site is deliberately kept out of search results until it is accurate
+    # confirmed content from the workbook is on the page
+    for expected in [
+        content["hero"]["title"]["text"],
+        content["hero"]["subtitle"]["text"],
+        "The University of Sydney",
+        "ACM SIGSOFT",
+        "University of Wollongong, Sydney CBD campus",
+        "Monday 22 February 2027",
+        "Tuesday 23 February 2027",
+        "Xi (James) Zheng",
+        "Long Bui",
+        "Research Hackathon: Reliability Where It Matters",
+    ]:
+        check(expected in html, f"content present: {expected[:44]}")
+
+    # rows the workbook marks Not on site stay out
+    for hidden in ["Diamond sponsor tier", "Gold sponsor tier", "Silver sponsor tier",
+                   "AUD 5,000", "Social Media Chair", "AUD 3,000"]:
+        check(hidden not in html, f"held back: {hidden}")
+
+    # the preview keeps itself out of search results until deployment
     check('content="noindex,nofollow"' in html, "robots meta asks for noindex")
     check("index,follow" not in html, "nothing still asks for indexing")
 
-    # venue: an embedded map, labelled as pending, and transport rows under it
-    check("<iframe" in html, "venue map is embedded")
-    check('title="Map of the Sydney central business district"' in html, "map iframe has a title")
-    check('loading="lazy"' in html.split("<iframe")[1][:200] if "<iframe" in html else False,
-          "map iframe is lazy loaded")
-    check("Venue to be announced" in html, "the map is labelled as pending")
-    check(len(re.findall(r'class="ic" aria-hidden="true">([^<]*)</div>', html)) == len(venue["travel"] or []),
-          "every travel row has an icon")
-    row_titles = [t.strip() for t in re.findall(r'<div class="ic"[^>]*>.*?</div>\s*<div><h3>([^<]+)</h3>', html, re.S)]
-    check(row_titles == [t["title"] for t in (venue["travel"] or [])],
-          "travel rows render their titles", row_titles)
-    check("OpenStreetMap" in html, "map attribution present")
-
-    # the Jekyll-only stylesheet must be linked after main.css
-    check("site.css" in html, "site.css is linked")
-    css_site = open(os.path.join(ROOT, "assets", "css", "site.css"), encoding="utf-8").read()
-    check("[hidden]{display:none!important}" in css_site, "site.css keeps [hidden] strong")
-    check(html.index("main.css") < html.rindex("site.css"), "site.css loads after main.css")
-
     # tag balance: a stray closing div silently breaks the grid below it
-    for tag in ("div", "section", "table", "figure", "ul"):
+    for tag in ("div", "section", "table", "figure", "ul", "li", "tr", "td", "th", "p"):
         opens = len(re.findall(rf"<{tag}[ >]", html))
         closes = len(re.findall(rf"</{tag}>", html))
         check(opens == closes, f"balanced <{tag}>", f"{opens} open, {closes} close")

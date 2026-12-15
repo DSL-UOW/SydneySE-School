@@ -1,0 +1,55 @@
+{%- assign p = site.data.content.programme %}
+<section class="sec prog" id="programme">
+  <div class="in">
+    <hr class="sec-rule">
+    <div class="split">
+      <div class="lead">
+        <h2>Programme</h2>
+      </div>
+      <div class="body">
+        <p class="lede">{{ p.note.text }}</p>
+      </div>
+    </div>
+
+    <div class="prog-tabs">
+      <div class="day-tabs" role="tablist" aria-label="Programme days">
+        {%- for d in p.days %}
+        {%- if d.day == "Day 1" %}{%- assign theme = p.day1_theme.text %}{% else %}{%- assign theme = p.day2_theme.text %}{% endif %}
+        <button type="button" class="day-tab" role="tab"
+                id="tab-{{ d.day | slugify }}" aria-controls="panel-{{ d.day | slugify }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ d.day }} · {{ d.date | remove: " 2027" }}
+        </button>
+        {%- endfor %}
+      </div>
+
+      {%- for d in p.days %}
+      {%- if d.day == "Day 1" %}{%- assign theme = p.day1_theme.text %}{% else %}{%- assign theme = p.day2_theme.text %}{% endif %}
+      <div class="day-panel" role="tabpanel" id="panel-{{ d.day | slugify }}"
+           aria-labelledby="tab-{{ d.day | slugify }}"{% unless forloop.first %} hidden{% endunless %}>
+        <h3>{{ theme }}</h3>
+        {%- if d.day == "Day 2" %}
+        <p class="note day-note">{{ p.day2_note.text }}</p>
+        {%- endif %}
+        <table class="sched">
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Speaker(s) / lead</th><th scope="col">Chair / host</th></tr>
+          </thead>
+          <tbody>
+            {%- for r in d.rows %}
+            <tr class="{% if r.type == 'Break' %}row-break{% else %}row-session{% endif %}">
+              <td class="t">{{ r.time }}</td>
+              <td>{{ r.session }}{% if r.status == "Proposed" %} <em>(subject to confirmation)</em>{% endif %}</td>
+              <td>{{ r.speakers }}</td>
+              <td>{{ r.chair }}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <p class="note">{{ p.call_for_talks.text }}</p>
+  </div>
+</section>

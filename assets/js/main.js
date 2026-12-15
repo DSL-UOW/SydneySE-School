@@ -32,4 +32,51 @@
       });
     });
   }
+
+  // --- countdown to the school start (22 February 2027, 09:00 Sydney time)
+  var cd = document.getElementById('countdown');
+  if (cd) {
+    var start = new Date(cd.getAttribute('data-start')).getTime();
+    var end = start + 36 * 3600 * 1000;
+    var renderCountdown = function () {
+      var now = Date.now();
+      if (now < start) {
+        var days = Math.max(1, Math.ceil((start - now) / 86400000));
+        cd.textContent = days + (days === 1 ? ' day to go' : ' days to go');
+      } else if (now < end) {
+        cd.textContent = 'The school is under way';
+      } else {
+        cd.textContent = 'The school has ended';
+      }
+    };
+    renderCountdown();
+    window.setInterval(renderCountdown, 60000);
+  }
+
+  // --- programme: one tab per day
+  var tablist = document.querySelector('.day-tabs');
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var selectTab = function (tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { selectTab(t); });
+      t.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(t), next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+      });
+    });
+    selectTab(tabs[0]);
+  }
 })();

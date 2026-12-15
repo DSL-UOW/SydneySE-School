@@ -47,11 +47,6 @@ p:last-child{margin-bottom:0}
   position:fixed;top:0;left:0;right:0;z-index:100;
   transition:background .18s ease,box-shadow .18s ease;
 }
-.utility{background:transparent;border-bottom:1px solid rgba(255,255,255,.18);font-size:13px;color:rgba(255,255,255,.7)}
-.utility .in{max-width:var(--maxw);margin:0 auto;padding:9px var(--pad);display:flex;gap:24px;align-items:center}
-.utility .org{font-weight:500;color:#fff;letter-spacing:.02em;margin-right:auto}
-.utility a{color:rgba(255,255,255,.8);text-decoration:none}
-.utility a:hover{color:#fff;text-decoration:underline}
 
 /* ---------- header ---------- */
 .site-header{position:relative;background:transparent}
@@ -95,7 +90,6 @@ body.nav-open .menu-toggle span:nth-child(2){opacity:0}
 body.nav-open .menu-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
 .topzone.scrolled{background:var(--navy);box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(1,22,47,.18)}
-.topzone.scrolled .utility{display:none}
 .topzone.scrolled .site-header .in{padding-top:10px;padding-bottom:10px}
 
 /* ---------- hero ---------- */
@@ -174,7 +168,7 @@ table.sched tr.row-session td{background:var(--shade)}
 table.sched tr.row-break td{color:rgba(0,22,65,.72)}
 table.sched td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;font-size:15.5px}
 table.sched td.d{white-space:nowrap;color:rgba(0,22,65,.62);font-size:15px}
-table.sched td:nth-child(4):empty::before{content:"—";color:rgba(0,22,65,.3)}
+table.sched td:nth-child(4):empty::before{content:"-";color:rgba(0,22,65,.3)}
 table.sched tr.row-session:hover td{background:rgba(0,22,65,.09)}
 table.sched th:first-child,table.sched td:first-child{padding-left:16px}
 
@@ -237,7 +231,6 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
-  .utility{display:none}
   .facts-in{grid-template-columns:1fr 1fr;row-gap:24px}
   .fact:nth-child(odd){border-left:0;padding-left:0}
   .fact:nth-child(even){border-left:1px solid rgba(255,255,255,.2);padding-left:22px}
@@ -249,7 +242,6 @@ footer a:hover{color:#fff;text-decoration:underline}
   .f-top{grid-template-columns:1fr 1fr;gap:28px}
 }
 @media (max-width:900px){
-  .utility{display:none}
   .menu-toggle{display:block}
   .header-actions{margin-left:auto}
   .header-actions .btn{display:none}

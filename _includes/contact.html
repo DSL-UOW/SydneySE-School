@@ -1,22 +1,30 @@
-{%- assign c = site.data.contact %}
-{%- assign n_logos = c.supporters | size %}
-{%- assign n_people = site.data.committee | size %}
+{%- assign c = site.data.content %}
+{%- assign n_sponsors = c.sponsors | size %}
+{%- assign n_people = c.committee | size %}
 <section class="band" id="contact">
   <div class="in">
-    <div class="eyebrow" style="color:rgba(255,255,255,.6)">{{ c.text.eyebrow }}</div>
+    <hr class="sec-rule">
     <div class="band-top">
       <div>
-        <h2>{{ c.text.heading }}</h2>
-        <p style="max-width:44ch;margin-top:14px">{{ c.text.body }}</p>
-        {%- if c.text.cta != "" and site.email != "" %}
-        <a class="btn btn-accent" href="{{ c.text.cta }}" style="margin-top:20px">Write to the organisers<span class="chev" aria-hidden="true"></span></a>
-        {%- endif %}
+        <h2>Contact</h2>
+        <p style="max-width:52ch;margin-top:14px">{{ c.contact.text }}</p>
       </div>
-      {%- if n_logos > 0 %}
+      {%- if n_sponsors > 0 %}
       <div>
-        <div class="band-grid">
-          {%- for logo in c.supporters %}
-          <div class="logo-box">{{ logo.label }}</div>
+        <div class="f-head" style="font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:14px">Sponsors</div>
+        <div class="sponsor-grid">
+          {%- for s in c.sponsors %}
+          <div class="sponsor-card">
+            <div class="sponsor-logo">
+              {%- if s.logo != "" %}
+              <img src="{{ '/assets/img/sponsors/' | append: s.logo | relative_url }}" alt="{{ s.name }} logo" loading="lazy">
+              {%- else %}
+              <span class="sponsor-logo-text">{{ s.name }}</span>
+              {%- endif %}
+            </div>
+            <div class="role">{{ s.role }}</div>
+            <div class="nm">{{ s.name }}</div>
+          </div>
           {%- endfor %}
         </div>
       </div>
@@ -24,16 +32,21 @@
     </div>
 
     <hr class="rule" style="background:rgba(255,255,255,.18);margin:52px 0 0">
-    <h2 style="margin-top:44px;font-size:clamp(24px,2.4vw,32px)">{{ c.text.committee_heading }}</h2>
+    <h2 style="margin-top:44px;font-size:clamp(24px,2.4vw,32px)">{{ c.committee_heading.text }}</h2>
     {%- if n_people == 0 %}
     <p style="margin-top:12px">To be announced</p>
     {%- else %}
     <div class="commit">
-      {%- for person in site.data.committee %}
+      {%- for person in c.committee %}
       <div class="person">
-        {%- if person.role != "" %}<div class="role">{{ person.role }}</div>{% endif %}
+        {%- if person.photo != "" %}
+        <img class="person-photo" src="{{ '/assets/img/people/' | append: person.photo | relative_url }}" alt="{{ person.name }}" width="400" height="400" loading="lazy">
+        {%- else %}
+        <div class="person-photo person-photo-empty" aria-hidden="true">{{ person.name | slice: 0 }}</div>
+        {%- endif %}
         <div class="nm">{{ person.name }}</div>
-        {%- if person.affiliation != "" %}<div class="aff">{{ person.affiliation }}</div>{% endif %}
+        <div class="title">{{ person.roles | replace: "; ", " · " }}</div>
+        <div class="aff">{{ person.affiliation }}</div>
       </div>
       {%- endfor %}
     </div>

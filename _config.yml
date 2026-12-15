@@ -5,15 +5,15 @@ short_title: Sydney Summer School in Software Engineering 2027
 year: 2027
 brand_line1: Summer School
 brand_line2: in Software Engineering
-brand_note: Details to be announced
-description: A summer school in software engineering. Dates, venue, registration and funding awards to be announced.
-og_description: A summer school in software engineering. Dates, venue, registration and funding awards to be announced.
+brand_note: "22–23 February 2027"
+description: "Beyond Prompt and Harness Engineering: Software Engineering Foundations for Trustworthy AI Systems. 22–23 February 2027, Sydney, Australia."
+og_description: "Beyond Prompt and Harness Engineering: Software Engineering Foundations for Trustworthy AI Systems. 22–23 February 2027, Sydney, Australia."
 lang: en-AU
 # Nothing on this site is confirmed yet, so it asks search engines to stay away.
 # Set to false once real dates, venue and registration text are in place.
 noindex: true
 theme_color: "#001641"
-email: ""   # no contact address until the organisers give one; the footer link hides while this is empty
+email: "trustworthyai.school2027@gmail.com"   # shared organiser inbox, live 15 Dec 2026
 
 # GitHub Pages project site. Every asset and nav link goes through relative_url,
 # so the sub-path works. Change both lines if the site gets its own domain.
@@ -31,5 +31,6 @@ exclude:
   - Makefile
   - README.md
   - scripts
+  - content
   - screenshots
   - vendor
