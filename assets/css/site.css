@@ -85,7 +85,7 @@
 .stat{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px 20px}
 .stat .k{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,22,65,.62);margin-bottom:8px}
 .stat .v{font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);line-height:1.25;color:var(--navy)}
-.stat .v.is-tba{color:rgba(0,22,65,.55);font-style:italic}
+.stat .v.is-tba{color:rgba(0,22,65,.74);font-style:italic}
 .block-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:36px 0 14px}
 .block-head h3{font-size:clamp(20px,1.7vw,24px)}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -106,7 +106,7 @@
 .facts-list > li{display:grid;grid-template-columns:220px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
 .facts-list .k{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,22,65,.62)}
 .facts-list .v{font-size:16px;line-height:1.5;color:var(--navy)}
-.facts-list .v.is-tba{font-style:italic;color:rgba(0,22,65,.55)}
+.facts-list .v.is-tba{font-style:italic;color:rgba(0,22,65,.74)}
 .facts-list .note{grid-column:2;font-size:13.5px;line-height:1.4;color:rgba(0,22,65,.62)}
 .steps{margin:0;padding-left:1.4em;display:grid;gap:10px}
 .steps>li{font-size:16px;line-height:1.55;color:var(--navy);padding-left:4px}

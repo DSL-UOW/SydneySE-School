@@ -1,7 +1,11 @@
 {%- assign c = site.data.content %}
 {%- assign hero = c.hero %}
 <section class="hero">
-  <img class="hero-img" src="{{ '/assets/img/' | append: site.hero_image | relative_url }}" alt="Sydney Harbour at dusk, with the Harbour Bridge and the Opera House" width="3840" height="2001">
+  <picture>
+    <source type="image/webp" sizes="100vw"
+            srcset="{{ '/assets/img/hero-960.webp' | relative_url }} 960w, {{ '/assets/img/hero-1440.webp' | relative_url }} 1440w, {{ '/assets/img/hero-1920.webp' | relative_url }} 1920w">
+    <img class="hero-img" src="{{ '/assets/img/hero-1920.jpg' | relative_url }}" alt="Sydney Harbour at dusk, with the Harbour Bridge and the Opera House" width="1920" height="1001" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-grad"></div>
   <div class="hero-inner">
     <div class="hero-copy">
