@@ -99,9 +99,11 @@ def main():
     cd_at = html.find('id="countdown"')
     check(cd_at != -1 and facts_at != -1 and facts_at < cd_at < html.find('id="acknowledgement"'),
           "countdown sits in the key-facts bar under the date")
-    check(re.findall(r'<span class="btn btn-accent btn-disabled"[^>]*>Coming soon</span>', html) == [
-        '<span class="btn btn-accent btn-disabled" aria-disabled="true">Coming soon</span>'] * 2,
-          "registration buttons are greyed out and marked Coming soon")
+    check(html.count('btn btn-accent btn-disabled') == 1 and
+          '>Registration (coming soon)</span>' in html,
+          "hero registration button is greyed out and marked Registration (coming soon)")
+    check('class="pill"' not in html, "hero date pill removed")
+    check('class="hero-display"' in html, "hero tagline uses the display variant")
     check(re.search(r'<a class="btn[^"]*" href="[^"]*#registration"', html) is None,
           "no active registration button remains")
     check("Proposed fees, subject to confirmation" not in html, "fee disclaimer removed")
