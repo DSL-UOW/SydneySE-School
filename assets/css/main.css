@@ -76,6 +76,7 @@ p:last-child{margin-bottom:0}
 }
 .btn-accent{background:var(--accent);color:#fff}
 .btn-accent:hover{background:var(--white);color:var(--navy);border-color:rgba(0,22,65,.2)}
+.btn-disabled,.btn-disabled:hover{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.28);cursor:default;pointer-events:none}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--accent);color:#fff}
 .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}

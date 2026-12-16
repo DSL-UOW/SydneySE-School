@@ -109,8 +109,8 @@ def main():
         "cta": text("Hero", "Call to action"),
     }
     # The workbook holds the CTA placeholder until registration details exist.
-    # The hero button still needs a short label, so TBA becomes "Registration".
-    hero["cta"]["label"] = "Registration" if (hero["cta"]["status"] == "TBA" or not hero["cta"]["text"]) else hero["cta"]["text"]
+    # The hero button still needs a short label, so TBA becomes "Coming soon".
+    hero["cta"]["label"] = "Coming soon" if (hero["cta"]["status"] == "TBA" or not hero["cta"]["text"]) else hero["cta"]["text"]
 
     # About
     about = {

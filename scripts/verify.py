@@ -99,7 +99,11 @@ def main():
     cd_at = html.find('id="countdown"')
     check(cd_at != -1 and facts_at != -1 and facts_at < cd_at < html.find('id="acknowledgement"'),
           "countdown sits in the key-facts bar under the date")
-    check(len(re.findall(r'<a class="btn btn-accent" href="[^"]*#registration">Registration', html)) == 2, "registration buttons link to registration")
+    check(re.findall(r'<span class="btn btn-accent btn-disabled"[^>]*>Coming soon</span>', html) == [
+        '<span class="btn btn-accent btn-disabled" aria-disabled="true">Coming soon</span>'] * 2,
+          "registration buttons are greyed out and marked Coming soon")
+    check(re.search(r'<a class="btn[^"]*" href="[^"]*#registration"', html) is None,
+          "no active registration button remains")
     check("Proposed fees, subject to confirmation" not in html, "fee disclaimer removed")
     check("aim, to allow time for travel and visa arrangements" not in html, "award notification note removed")
     check(re.search(r'Seed domains and judging</h3>.*?<li>\s*<span class="k">Seed domains</span>.*?<li>\s*<span class="k">Judging</span>', html, re.S) is not None, "seed domains and judging use the facts-list table")
