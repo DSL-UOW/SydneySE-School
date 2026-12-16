@@ -166,8 +166,8 @@ def main():
     check("Free online access" not in html, "online access is not described as free")
     check("Shared email address: to be announced" not in html and "address TBA" not in html,
           "no TBA placeholder left for the organiser inbox")
-    check("Speaking slot" not in html and "A confirmed speaking slot is not required." in html,
-          "speaking slot moved into eligibility")
+    check("Speaking slot" not in html and "speaking slot" not in html.lower(),
+          "speaking slot line is removed")
     day2 = html.find('id="panel-day-2"')
     check(day2 != -1 and html.find('class="note day-note"', day2) < html.find('<table class="sched">', day2),
           "Day 2 note sits above the table")
@@ -178,6 +178,37 @@ def main():
     check(apply_css is not None, "how to apply paragraph is styled")
     check("apply-panel" not in html and "crit-grid" not in html and "key-grid" not in html,
           "awards use lists, not nested boxes")
+
+    check("finish time subject to venue confirmation" not in html and
+          "(subject to confirmation)" not in html, "programme provisional notes are removed")
+    check("Award caps" not in html and ">Dates and limits<" not in html and
+          "Dates and limits" not in html, "award caps row and 'and limits' heading are removed")
+    check("Supported by ACM SIGSOFT" not in html, "SIGSOFT supported-by line removed")
+    check('class="ack-primary"' in html and
+          "<strong>Primary university sponsor and opening-day host: The University of Sydney</strong>" in html,
+          "primary sponsor line is bold above acknowledgement")
+    check("Prizes</span>" in html and
+          "Hackathon prizes are separate from participation awards." in html,
+          "hackathon prizes row is present")
+    check("Entries will be assessed on:" in html and
+          "Problem and evidence: Is the reliability problem clear and well supported?" in html and
+          "Working response: Can the team demonstrate an inspectable response?" in html and
+          "Usefulness and limitations: Who might benefit, and what does the result not yet show?" in html,
+          "hackathon judging criteria are listed")
+    check("application email address:" in html and
+          "shared organiser inbox" in html, "award application copy is updated")
+    check("Financial or access need, alignment with the school" in html,
+          "selection criteria copy is updated")
+    check("Eligible flight and accommodation expenses will be reimbursed after the event" in html,
+          "reimbursement copy is updated")
+    check("Work in teams of three to five to investigate a concrete AI reliability problem and develop an inspectable response" in html,
+          "main quest copy is updated")
+    check("mentoring before and after lunch" in html and
+          "The specific challenge will be announced at the Day 1 briefing." in html,
+          "hackathon schedule copy is updated")
+    check("Day 1 The University of Sydney<br>Day 2 UOW Sydney CBD" in html,
+          "location subtext is two lines")
+    check("class=\"judging-list\"" in html, "judging criteria use a list")
 
     # confirmed content from the workbook is on the page
     for expected in [

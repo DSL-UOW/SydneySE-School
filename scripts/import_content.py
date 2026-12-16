@@ -227,8 +227,6 @@ def main():
         {"name": "Computing Support", "amount": "Limited, for remote participants"},
     ]
     awards["eligibility"] = award_text("Eligibility")
-    if "speaking slot" not in awards["eligibility"].lower():
-        awards["eligibility"] += " A confirmed speaking slot is not required."
     awards["priority"] = award_text("Priority for flight support")
     # How to apply renders as one paragraph. The sheet names the inbox as
     # "address to be announced"; the page asks for the short "(TBA)" form.
@@ -257,8 +255,20 @@ def main():
             {"k": "Demo format", "v": hack_rows.get("Demo format", "")},
             {"k": "Submissions close", "v": hack_rows.get("Submissions close", "")},
             {"k": "Mentoring", "v": hack_rows.get("Mentoring", "")},
+            {"k": "Prizes", "v": hack_rows.get("Prizes", "")},
         ],
     }
+    # Split the rules note into seed domains and the judging criteria list.
+    fine_parts = [part.strip() for part in hackathon["fine"]["text"].split("\n\n") if part.strip()]
+    if fine_parts:
+        hackathon["seed_domains"] = fine_parts[0].removeprefix("Seed domains:").strip()
+        judging_lines = [line.strip() for line in fine_parts[1].split("\n") if line.strip()] if len(fine_parts) > 1 else []
+        hackathon["judging_intro"] = judging_lines[0] if judging_lines else ""
+        hackathon["judging_items"] = [line.removeprefix("- ").strip() for line in judging_lines[1:]]
+    else:
+        hackathon["seed_domains"] = ""
+        hackathon["judging_intro"] = ""
+        hackathon["judging_items"] = []
 
     SPONSOR_LOGOS = {
         "The University of Sydney": "usyd.svg",
@@ -302,7 +312,7 @@ def main():
     # rule are stated in full in the Registration section.
     facts = [
         {"label": "Dates", "value": hero["subtitle"]["text"].split(",")[0], "note": ""},
-        {"label": "Location", "value": "Sydney, Australia", "note": "Day 1 The University of Sydney · Day 2 UOW Sydney CBD"},
+        {"label": "Location", "value": "Sydney, Australia", "note": "Day 1 The University of Sydney<br>Day 2 UOW Sydney CBD"},
         {"label": "Format", "value": "In person", "note": ""},
         {"label": "Attendance", "value": "About 50–60 places", "note": "Students, researchers, practitioners and government"},
     ]

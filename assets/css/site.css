@@ -70,8 +70,8 @@
 .venue-name{font-family:var(--serif);font-size:clamp(21px,2vw,27px);line-height:1.25;color:var(--ink)}
 .venue-detail{margin:14px 0 0;font-size:15px;line-height:1.55;color:rgba(0,22,65,.72)}
 .venue-format{margin:0;font-size:15.5px;color:rgba(0,22,65,.74)}
-.sponsor-logo{background:#fff;border-radius:4px;height:92px;display:grid;place-items:center;padding:14px 16px;margin-bottom:16px}
-.sponsor-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.sponsor-logo{background:#fff;border-radius:4px;height:92px;display:grid;place-items:center;padding:14px 16px;margin-bottom:16px;overflow:hidden}
+.sponsor-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:64px;object-fit:contain}
 .sponsor-logo-text{font-family:var(--serif);font-size:16px;color:var(--navy);text-align:center;line-height:1.3}
 .person-photo{display:block;width:104px;height:104px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:rgba(255,255,255,.08);margin-bottom:12px}
 .person-photo-empty{display:grid;place-items:center;font-family:var(--serif);font-size:38px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2)}
@@ -103,7 +103,7 @@
 .list-block{margin-top:34px}
 .list-block h3{font-family:var(--serif);font-size:clamp(19px,1.7vw,23px);line-height:1.25;margin-bottom:10px}
 .facts-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.facts-list li{display:grid;grid-template-columns:220px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.facts-list > li{display:grid;grid-template-columns:220px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
 .facts-list .k{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,22,65,.62)}
 .facts-list .v{font-size:16px;line-height:1.5;color:var(--navy)}
 .facts-list .v.is-tba{font-style:italic;color:rgba(0,22,65,.55)}
@@ -117,7 +117,7 @@
   .award-grid,.price-grid{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .facts-list li{grid-template-columns:1fr;gap:2px}
+  .facts-list > li{grid-template-columns:1fr;gap:2px}
   .facts-list .note{grid-column:1}
 }
 
@@ -215,6 +215,25 @@
 
 /* ---------- review 7 ---------- */
 /* How to apply reads as one paragraph, not a list. */
-.apply-text{margin:0;font-size:16px;line-height:1.6;color:var(--navy);max-width:66ch}
+.apply-text{margin:0;font-size:16px;line-height:1.6;color:var(--navy);max-width:none}
 /* Day 2 note sits above the table it belongs to. */
 .day-note{margin:0 0 14px}
+
+/* ---------- review 8 ---------- */
+/* Key-facts strip: give each cell left and right breathing room. */
+.facts-in .fact{padding-left:clamp(16px,2vw,28px);padding-right:clamp(16px,2vw,28px)}
+@media (max-width:720px){
+  .facts-in .fact{padding-left:14px;padding-right:14px}
+  /* A phone has no hover: keep the event row background steady on touch. */
+  .day-panel table.sched tr.row-session:hover td{background:var(--shade)}
+}
+.sponsor-card{min-width:0}
+
+/* Acknowledgement: primary sponsor line above the thank-you paragraph. */
+.ack-primary{margin:0 0 12px;font-size:17px;line-height:1.5;color:var(--navy)}
+.ack-primary strong{font-weight:600}
+
+/* Hackathon judging: short intro plus a compact criteria list. */
+.facts-list .v p{margin:0 0 8px}
+.judging-list{margin:0;padding-left:1.25em;list-style:disc}
+.judging-list li{margin:4px 0;font-size:15.5px;line-height:1.5;color:var(--navy)}

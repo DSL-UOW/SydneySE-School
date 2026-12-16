@@ -26,17 +26,21 @@
 
         <div class="list-block">
           <h3>Seed domains and judging</h3>
-          {%- assign parts = h.fine.text | split: "
-
-" %}
           <ul class="facts-list">
             <li>
               <span class="k">Seed domains</span>
-              <span class="v">{{ parts[0] | remove_first: "Seed domains: " }}</span>
+              <span class="v">{{ h.seed_domains }}</span>
             </li>
             <li>
               <span class="k">Judging</span>
-              <span class="v">{{ parts[1] }}</span>
+              <div class="v">
+                <p>{{ h.judging_intro }}</p>
+                <ul class="judging-list">
+                  {%- for item in h.judging_items %}
+                  <li>{{ item }}</li>
+                  {%- endfor %}
+                </ul>
+              </div>
             </li>
           </ul>
         </div>

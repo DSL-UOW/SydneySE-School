@@ -31,7 +31,7 @@
     {
       "label": "Location",
       "value": "Sydney, Australia",
-      "note": "Day 1 The University of Sydney · Day 2 UOW Sydney CBD"
+      "note": "Day 1 The University of Sydney<br>Day 2 UOW Sydney CBD"
     },
     {
       "label": "Format",
@@ -329,7 +329,7 @@
           },
           {
             "time": "17:05–17:30",
-            "session": "Awards and closing (finish time subject to venue confirmation)",
+            "session": "Awards and closing",
             "type": "Ceremony",
             "speakers": "Xi (James) Zheng",
             "chair": "",
@@ -391,15 +391,15 @@
         "status": "Draft"
       },
       {
-        "text": "Students, early-career researchers and academics facing financial or access barriers are welcome to apply. Flight support prioritises applicants from Pacific Island research communities and under-resourced institutions elsewhere in Asia-Pacific. A confirmed speaking slot is not required.",
+        "text": "Students, early-career researchers and academics facing financial or access barriers are welcome to apply. Flight support prioritises applicants from Pacific Island research communities and under-resourced institutions elsewhere in Asia-Pacific.",
         "status": "Draft"
       },
       {
-        "text": "Email a one-page application of no more than 300 words to <a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>. Include your name, institution or research community, country and career stage; the support requested and estimated cost or resources; the barrier the award would address; and how you would contribute to the school or share what you learn.",
+        "text": "Email a one-page application of no more than 300 words to the shared organiser inbox (application email address:<a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>). Include your name, institution or research community, country and career stage; the support requested and estimated cost or resources; the barrier the award would address; and how you would contribute to the school or share what you learn.",
         "status": "Draft"
       },
       {
-        "text": "Financial or access need, alignment with the school's themes, and the proposed contribution to the school or the applicant's research community. Eligible flight and accommodation expenses will be reimbursed after the event, up to the approved amount and on submission of valid receipts and supporting documentation.",
+        "text": "Financial or access need, alignment with the school’s themes, and the proposed contribution to the school or the applicant’s research community. Eligible flight and accommodation expenses will be reimbursed after the event, up to the approved amount and on submission of valid receipts and supporting documentation.",
         "status": "Draft"
       },
       {
@@ -421,11 +421,11 @@
         "amount": "Limited, for remote participants"
       }
     ],
-    "eligibility": "Students, early-career researchers and academics facing financial or access barriers. A confirmed speaking slot is not required.",
+    "eligibility": "Students, early-career researchers and academics facing financial or access barriers.",
     "priority": "Flight support prioritises applicants from Pacific Island research communities and under-resourced institutions elsewhere in Asia-Pacific. Preference will be given to early-career researchers and academics from underrepresented regions who propose to give a talk at the school.",
-    "apply_text": "Email a one-page application of no more than 300 words to <a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>. Include your name, institution or research community, country and career stage; the support requested and estimated cost or resources; the barrier the award would address; and how you would contribute to the school or share what you learn.",
-    "criteria": "Financial or access need; alignment with the school themes; proposed contribution.",
-    "reimbursement": "Eligible flight and accommodation expenses paid after the event, up to the approved amount, on valid receipts.",
+    "apply_text": "Email a one-page application of no more than 300 words to the shared organiser inbox (application email address:<a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>). Include your name, institution or research community, country and career stage; the support requested and estimated cost or resources; the barrier the award would address; and how you would contribute to the school or share what you learn.",
+    "criteria": "Financial or access need, alignment with the school’s themes, and the proposed contribution to the school or the applicant’s research community.",
+    "reimbursement": "Eligible flight and accommodation expenses will be reimbursed after the event, up to the approved amount and on submission of valid receipts and supporting documentation.",
     "deadline": {
       "value": "24 December 2026",
       "note": ""
@@ -435,7 +435,7 @@
       "note": ""
     },
     "caps": {
-      "value": "To be announced.",
+      "value": "",
       "note": ""
     },
     "sigsoft": "USD 4,500, for travel awards and registration-fee waivers.",
@@ -448,24 +448,24 @@
     },
     "paragraphs": [
       {
-        "text": "Work in teams of three to five to investigate a concrete AI reliability problem. Develop something others can inspect, such as a test, detector, test harness or focused evaluation, and explain what your evidence shows and what remains uncertain.",
+        "text": "Work in teams of three to five to investigate a concrete AI reliability problem and develop an inspectable response, such as a test, detector, test harness or focused evaluation. Teams should include participants from more than one institution where numbers permit.",
         "status": "Draft"
       },
       {
-        "text": "The hackathon starts after the Day 1 briefing and ends with Day 2 demonstrations. Plan to participate on both days. Day 2 includes dedicated preparation and mentoring before lunch; submissions close at 14:45. Each team will have five minutes to demonstrate its work and three minutes for questions.",
+        "text": "The specific challenge will be announced at the Day 1 briefing. Plan to participate on both days. Day 2 includes dedicated preparation and mentoring before and after lunch. Detailed rules and submission instructions will be provided during the summer school.",
         "status": "Draft"
       },
       {
-        "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nJudging considers problem and evidence, a demonstrable and inspectable working response, and usefulness and limitations. The specific challenge will be announced at the Day 1 briefing. Detailed rules and submission instructions will be provided during the school. Hackathon prizes are separate from participation awards.",
+        "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nEntries will be assessed on:\n- Problem and evidence: Is the reliability problem clear and well supported?\n- Working response: Can the team demonstrate an inspectable response?\n- Usefulness and limitations: Who might benefit, and what does the result not yet show?",
         "status": "Draft"
       }
     ],
     "quest": {
-      "text": "Work in teams of three to five to investigate a concrete AI reliability problem. Develop something others can inspect, such as a test, detector, test harness or focused evaluation, and explain what your evidence shows and what remains uncertain.",
+      "text": "Work in teams of three to five to investigate a concrete AI reliability problem and develop an inspectable response, such as a test, detector, test harness or focused evaluation. Teams should include participants from more than one institution where numbers permit.",
       "status": "Draft"
     },
     "fine": {
-      "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nJudging considers problem and evidence, a demonstrable and inspectable working response, and usefulness and limitations. The specific challenge will be announced at the Day 1 briefing. Detailed rules and submission instructions will be provided during the school. Hackathon prizes are separate from participation awards.",
+      "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nEntries will be assessed on:\n- Problem and evidence: Is the reliability problem clear and well supported?\n- Working response: Can the team demonstrate an inspectable response?\n- Usefulness and limitations: Who might benefit, and what does the result not yet show?",
       "status": "Draft"
     },
     "facts": [
@@ -475,7 +475,7 @@
       },
       {
         "k": "Schedule",
-        "v": "Starts after the Day 1 briefing (16:45 on Mon 22 Feb); ends with Day 2 demonstrations (15:15–16:45 on Tue 23 Feb). Teams must attend both days."
+        "v": "The specific challenge will be announced at the Day 1 briefing. Plan to participate on both days. Day 2 includes dedicated preparation and mentoring before and after lunch. Detailed rules and submission instructions will be provided during the summer school."
       },
       {
         "k": "Demo format",
@@ -488,7 +488,18 @@
       {
         "k": "Mentoring",
         "v": "Day 2: 11:45–12:30 and 13:15–13:45; industry guests are invited to provide feedback before the Industry Spotlight."
+      },
+      {
+        "k": "Prizes",
+        "v": "Hackathon prizes are separate from participation awards."
       }
+    ],
+    "seed_domains": "Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.",
+    "judging_intro": "Entries will be assessed on:",
+    "judging_items": [
+      "Problem and evidence: Is the reliability problem clear and well supported?",
+      "Working response: Can the team demonstrate an inspectable response?",
+      "Usefulness and limitations: Who might benefit, and what does the result not yet show?"
     ]
   },
   "sponsors": [

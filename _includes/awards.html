@@ -36,22 +36,18 @@
         </div>
 
         <div class="list-block">
-          <h3>Dates and limits</h3>
+          <h3>Dates</h3>
           <ul class="facts-list">
             <li>
               <span class="k">Application deadline</span>
-              <span class="v is-tba">{{ w.deadline.value }}</span>
+              <span class="v">{{ w.deadline.value }}</span>
             </li>
             <li>
               <span class="k">Award notification</span>
-              <span class="v is-tba">{{ w.notification.value }}</span>
+              <span class="v">{{ w.notification.value }}</span>
               {%- if w.notification.note != "" %}
               <span class="note">{{ w.notification.note }}</span>
               {%- endif %}
-            </li>
-            <li>
-              <span class="k">Award caps</span>
-              <span class="v is-tba">{{ w.caps.value }}</span>
             </li>
           </ul>
         </div>
@@ -70,7 +66,6 @@
           </ul>
         </div>
 
-        <p class="fine"><strong>Supported by ACM SIGSOFT:</strong> {{ w.sigsoft }}</p>
       </div>
     </div>
   </div>

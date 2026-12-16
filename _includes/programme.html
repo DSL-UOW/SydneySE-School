@@ -39,7 +39,7 @@
             {%- for r in d.rows %}
             <tr class="{% if r.type == 'Break' %}row-break{% else %}row-session{% endif %}">
               <td class="t">{{ r.time }}</td>
-              <td>{{ r.session }}{% if r.status == "Proposed" %} <em>(subject to confirmation)</em>{% endif %}</td>
+              <td>{{ r.session }}</td>
               <td>{{ r.speakers }}</td>
               <td>{{ r.chair }}</td>
             </tr>
