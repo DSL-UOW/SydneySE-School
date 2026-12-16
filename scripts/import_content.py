@@ -203,7 +203,6 @@ def main():
         "online": text("Registration", "Online access"),
         "fee_cards": [c for c in (fee_card(i) for i in
                        ("Students (in person)", "Academics (in person)", "Industry participants (in person)")) if c],
-        "fee_caption": "Proposed fees, subject to confirmation",
         "places": fee_rows.get("In-person places", {}).get("Value", ""),
         "deadline": tba(fee_rows.get("Registration deadline", {}).get("Value", "")),
         "hackathon": fee_rows.get("Hackathon participation", {}).get("Value", ""),

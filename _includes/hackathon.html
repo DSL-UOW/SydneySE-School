@@ -24,7 +24,22 @@
           </ul>
         </div>
 
-        <p class="fine">{{ h.fine.text }}</p>
+        <div class="list-block">
+          <h3>Seed domains and judging</h3>
+          {%- assign parts = h.fine.text | split: "
+
+" %}
+          <ul class="facts-list">
+            <li>
+              <span class="k">Seed domains</span>
+              <span class="v">{{ parts[0] | remove_first: "Seed domains: " }}</span>
+            </li>
+            <li>
+              <span class="k">Judging</span>
+              <span class="v">{{ parts[1] }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

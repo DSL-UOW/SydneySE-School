@@ -90,7 +90,7 @@
   },
   "programme": {
     "note": {
-      "text": "All times are local to Sydney.",
+      "text": "Tentative programme. All times are local to Sydney.",
       "status": "Confirmed"
     },
     "day1_theme": {
@@ -98,11 +98,11 @@
       "status": "Draft"
     },
     "day2_theme": {
-      "text": "Day 2: Verification, Reasoning and Industry Practice",
+      "text": "Day 2: Neurosymbolic AI and Industry Practice",
       "status": "Draft"
     },
     "day2_note": {
-      "text": "Day 2 highlights industry engagement. After lunch, practitioners share real deployment problems, solutions and lessons in the Industry Spotlight. All participants come together for the hackathon demonstrations and awards.",
+      "text": "Day 2 highlights industry engagement. After lunch, practitioners share real deployment problems, solutions and lessons.",
       "status": "Draft"
     },
     "call_for_talks": {
@@ -134,7 +134,7 @@
           },
           {
             "time": "09:15–10:15",
-            "session": "Opening keynote and Q&A: Beyond Prompt and Harness Engineering",
+            "session": "Opening keynote and Q&A",
             "type": "Keynote",
             "speakers": "Speaker to be announced; title to be announced",
             "chair": "Xi (James) Zheng",
@@ -220,11 +220,20 @@
         "date": "Tue 23 Feb 2027",
         "rows": [
           {
+            "time": "08:50–09:00",
+            "session": "Logistics and Hackathon",
+            "type": "Opening",
+            "speakers": "Hoa Dam; Yongqiang Tian",
+            "chair": "",
+            "status": "Draft",
+            "note": ""
+          },
+          {
             "time": "09:00–10:00",
-            "session": "Keynote and Q&A: Deployment, Monitoring and Governance of AI Systems",
+            "session": "Keynote II and Q&A",
             "type": "Keynote",
             "speakers": "Speaker to be announced; title to be announced",
-            "chair": "Xi (James) Zheng",
+            "chair": "Hoa Dam",
             "status": "TBA",
             "note": "Speaker and title TBA."
           },
@@ -274,13 +283,22 @@
             "note": ""
           },
           {
-            "time": "TBC",
+            "time": "13:15–13:45",
+            "session": "Dedicated hackathon mentoring and preparation; industry guests are invited to give teams feedback before the Industry Spotlight",
+            "type": "Hackathon",
+            "speakers": "Yongqiang Tian (lead)",
+            "chair": "",
+            "status": "Draft",
+            "note": ""
+          },
+          {
+            "time": "13:45–14:45",
             "session": "Industry Spotlight: Trustworthy AI in Practice",
             "type": "Industry",
             "speakers": "Speakers and talk times to be announced; host: James Hoang, CSIRO Data61",
             "chair": "James Hoang",
             "status": "TBA",
-            "note": "One hour; time TBC. No parallel sessions."
+            "note": "Speakers and talk times TBA."
           },
           {
             "time": "14:45–15:15",
@@ -311,7 +329,7 @@
           },
           {
             "time": "17:05–17:30",
-            "session": "Awards and closing",
+            "session": "Awards and closing (finish time subject to venue confirmation)",
             "type": "Ceremony",
             "speakers": "Xi (James) Zheng",
             "chair": "",
@@ -328,22 +346,22 @@
       "status": "Draft"
     },
     "fees": {
-      "text": "Proposed in-person fees, subject to confirmation: students free; academics AUD 100; industry participants AUD 150.",
+      "text": "If the fee would prevent you from attending, you may request a waiver through <a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>. Waivers are subject to committee approval and available funding.",
       "status": "Proposed"
     },
     "link": {
-      "text": "To be announced.",
+      "text": "Coming soon",
       "status": "TBA"
     },
     "online": {
-      "text": "Free online access to selected sessions is available only by special approval of the organising committee for applicants from under-resourced regions who face barriers to attending in person. Contact the organisers to explain your circumstances and the support you need.",
+      "text": "Online access to selected sessions is available only by special approval of the organising committee for applicants from under-resourced regions who face barriers to attending in person. To request online access, use the same email address to explain your circumstances and the support you need.",
       "status": "Draft"
     },
     "fee_cards": [
       {
         "who": "Students",
         "mode": "in person",
-        "price": "Free",
+        "price": "AUD 50",
         "sub": "",
         "status": "Proposed"
       },
@@ -362,7 +380,6 @@
         "status": "Proposed"
       }
     ],
-    "fee_caption": "Proposed fees, subject to confirmation",
     "places": "Approximately 50–60",
     "deadline": "To be announced.",
     "hackathon": "Optional; open to registered attendees"
@@ -405,17 +422,17 @@
       }
     ],
     "eligibility": "Students, early-career researchers and academics facing financial or access barriers. A confirmed speaking slot is not required.",
-    "priority": "Applicants from Pacific Island research communities and under-resourced Asia-Pacific institutions.",
+    "priority": "Flight support prioritises applicants from Pacific Island research communities and under-resourced institutions elsewhere in Asia-Pacific. Preference will be given to early-career researchers and academics from underrepresented regions who propose to give a talk at the school.",
     "apply_text": "Email a one-page application of no more than 300 words to <a href=\"mailto:trustworthyai.school2027@gmail.com\">trustworthyai.school2027@gmail.com</a>. Include your name, institution or research community, country and career stage; the support requested and estimated cost or resources; the barrier the award would address; and how you would contribute to the school or share what you learn.",
     "criteria": "Financial or access need; alignment with the school themes; proposed contribution.",
     "reimbursement": "Eligible flight and accommodation expenses paid after the event, up to the approved amount, on valid receipts.",
     "deadline": {
-      "value": "To be announced.",
+      "value": "24 December 2026",
       "note": ""
     },
     "notification": {
-      "value": "To be announced.",
-      "note": "aim: early, for travel and visa time"
+      "value": "6 January 2027",
+      "note": ""
     },
     "caps": {
       "value": "To be announced.",
@@ -439,7 +456,7 @@
         "status": "Draft"
       },
       {
-        "text": "Seed domains and judging criteria are published online before the summer school. The challenge, detailed rules and submission instructions will be released during the summer school. Hackathon prizes are separate from participation awards.",
+        "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nJudging considers problem and evidence, a demonstrable and inspectable working response, and usefulness and limitations. The specific challenge will be announced at the Day 1 briefing. Detailed rules and submission instructions will be provided during the school. Hackathon prizes are separate from participation awards.",
         "status": "Draft"
       }
     ],
@@ -448,13 +465,13 @@
       "status": "Draft"
     },
     "fine": {
-      "text": "Seed domains and judging criteria are published online before the summer school. The challenge, detailed rules and submission instructions will be released during the summer school. Hackathon prizes are separate from participation awards.",
+      "text": "Seed domains: Teams may explore AI reliability in public services, agricultural monitoring, disability services or legal translation. These are examples, and teams may propose another relevant domain.\n\nJudging considers problem and evidence, a demonstrable and inspectable working response, and usefulness and limitations. The specific challenge will be announced at the Day 1 briefing. Detailed rules and submission instructions will be provided during the school. Hackathon prizes are separate from participation awards.",
       "status": "Draft"
     },
     "facts": [
       {
         "k": "Team size",
-        "v": "3–5 people; teams may be cross-institutional."
+        "v": "3–5 people; teams should include participants from more than one institution where numbers permit."
       },
       {
         "k": "Schedule",
@@ -470,7 +487,7 @@
       },
       {
         "k": "Mentoring",
-        "v": "Day 2 team room: 11:45–12:30, with Yongqiang Tian."
+        "v": "Day 2: 11:45–12:30 and 13:15–13:45; industry guests are invited to provide feedback before the Industry Spotlight."
       }
     ]
   },

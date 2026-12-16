@@ -26,15 +26,26 @@
         <div class="price-grid">
           {%- for f in r.fee_cards %}
           <div class="price-card">
-            <div class="price-value">{{ f.price }}{% if f.sub != "" %}<small>{{ f.sub }}</small>{% endif %}</div>
+            <div class="price-value"><span class="early-price" hidden>AUD {{ f.price | remove: "AUD " | times: 0.7 | round: 0 }}</span><span class="regular-price">{{ f.price }}</span>{% if f.sub != "" %}<small>{{ f.sub }}</small>{% endif %}</div>
+            <div class="early-note" hidden>30% early bird discount until 10 January 2027</div>
             <div class="price-who">{{ f.who }}</div>
             <div class="price-mode">{{ f.mode }}</div>
           </div>
           {%- endfor %}
         </div>
-        <p class="fine">{{ r.fee_caption }}.</p>
-
-        <p class="online-note"><span class="online-k">Online access</span> {{ r.online.text }}</p>
+        <div class="list-block">
+          <h3>Special considerations</h3>
+          <ul class="facts-list">
+            <li>
+              <span class="k">Fee waiver</span>
+              <span class="v">{{ r.fees.text }}</span>
+            </li>
+            <li>
+              <span class="k">Online access</span>
+              <span class="v">{{ r.online.text }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

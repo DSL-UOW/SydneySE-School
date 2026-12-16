@@ -2,6 +2,15 @@
 (function () {
   'use strict';
 
+  // The offer ends at midnight in Sydney, after 10 January 2027.
+  if (Date.now() < Date.parse('2027-01-10T13:00:00Z')) {
+    document.querySelectorAll('.price-card').forEach(function (card) {
+      card.querySelector('.regular-price').classList.add('original-price');
+      card.querySelector('.early-price').hidden = false;
+      card.querySelector('.early-note').hidden = false;
+    });
+  }
+
   // --- sticky header: scroll event plus an observer, so a page opened mid-way
   // (deep link, refresh) still gets the solid header
   var topzone = document.getElementById('topzone');

@@ -99,8 +99,10 @@ def main():
     cd_at = html.find('id="countdown"')
     check(cd_at != -1 and facts_at != -1 and facts_at < cd_at < html.find('id="acknowledgement"'),
           "countdown sits in the key-facts bar under the date")
-    check(re.search(r'<a[^>]*class="btn btn-accent"[^>]*href="[^"]*#registration"[^>]*>\s*Registration\s*<', html)
-          is not None, "hero CTA button says Registration")
+    check(len(re.findall(r'<a class="btn btn-accent" href="[^"]*#registration">Registration', html)) == 2, "registration buttons link to registration")
+    check("Proposed fees, subject to confirmation" not in html, "fee disclaimer removed")
+    check("aim, to allow time for travel and visa arrangements" not in html, "award notification note removed")
+    check(re.search(r'Seed domains and judging</h3>.*?<li>\s*<span class="k">Seed domains</span>.*?<li>\s*<span class="k">Judging</span>', html, re.S) is not None, "seed domains and judging use the facts-list table")
     check(n(r'class="tl"') == 2 and "timeline" in html, "two timeline stops for the dates",
           n(r'class="tl"'))
     check(n(r'class="sec-rule"') >= 8, "divider line above each section", n(r'class="sec-rule"'))
@@ -135,8 +137,16 @@ def main():
     check("tag-proposed" not in html and ">Proposed fees<" not in html, "no Proposed fees pill")
     check(html.count("50–60") == 2, "places count shown in facts and Registration intro", html.count("50–60"))
     check(html.count("special approval") == 1, "online access rule is said once", html.count("special approval"))
-    check('class="callout"' not in html and 'class="online-note"' in html,
-          "online access reads as plain text, not a box")
+    organiser_email = "trustworthyai.school2027@gmail.com"
+    reg = html[html.find('id="registration"'):html.find('id="awards"')]
+    check('class="callout"' not in html and 'class="online-note"' not in html,
+          "online access is not a box")
+    check('<h3>Special considerations</h3>' in reg and
+          '<span class="k">Fee waiver</span>' in reg and
+          '<span class="k">Online access</span>' in reg,
+          "fee waiver and online access use the facts-list table")
+    check(reg.count('href="mailto:' + organiser_email + '"') == 1 and reg.count('>'+organiser_email+'</a>') == 1,
+          "registration section mentions the organiser email once")
     check("Expected teams" not in html, "no Expected teams row in the hackathon")
     check("Unconfirmed details" not in html, "programme note has no to-be-announced legend")
     check(n(r'class="tl-map"') == 2 and "google.com/maps" in html, "map link under each location",
@@ -148,9 +158,12 @@ def main():
     check("Hackathon participation" not in html and
           "You can attend without joining the hackathon." in html,
           "registration intro welcomes attendees without the hackathon")
-    organiser_email = "trustworthyai.school2027@gmail.com"
-    check(html.count(organiser_email) == 7, "organiser email shown as four mailto links (three in text, one in footer)",
-          html.count(organiser_email))
+    check(html.count('href="mailto:' + organiser_email + '"') >= 4,
+          "organiser email links are clickable")
+    for phrase in ("24 December 2026", "6 January 2027", "AUD 50", "30% early bird",
+                   "13:15–13:45", "13:45–14:45", "agricultural monitoring", "problem and evidence"):
+        check(phrase.lower() in html.lower(), "updated content: " + phrase)
+    check("Free online access" not in html, "online access is not described as free")
     check("Shared email address: to be announced" not in html and "address TBA" not in html,
           "no TBA placeholder left for the organiser inbox")
     check("Speaking slot" not in html and "A confirmed speaking slot is not required." in html,
