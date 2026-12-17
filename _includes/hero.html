@@ -9,7 +9,12 @@
   <div class="hero-grad"></div>
   <div class="hero-inner">
     <div class="hero-copy">
+      {%- assign ht = hero.title.text | split: ": " %}
+      {%- if ht.size > 1 %}
+      <h1 class="hero-display"><span class="hero-kicker">{{ ht[0] }}:</span> {{ ht | slice: 1, 9 | join: ": " }}</h1>
+      {%- else %}
       <h1 class="hero-display">{{ hero.title.text }}</h1>
+      {%- endif %}
       <div class="hero-cta">
         <span class="btn btn-accent btn-disabled" aria-disabled="true">Registration (coming soon)</span>
         <a class="btn btn-ghost" href="{{ '/' | relative_url }}#about">About the school</a>
