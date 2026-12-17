@@ -44,7 +44,7 @@
         {%- else %}
         <div class="person-photo person-photo-empty" aria-hidden="true">{{ person.name | slice: 0 }}</div>
         {%- endif %}
-        <div class="nm">{{ person.name }}</div>
+        <div class="nm">{% if person.title != "" %}{{ person.title }}{% unless person.title contains "." %}.{% endunless %} {% endif %}{{ person.name }}</div>
         <div class="title">{{ person.roles | replace: "; ", " · " }}</div>
         <div class="aff">{{ person.affiliation }}</div>
       </div>

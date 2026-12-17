@@ -526,48 +526,64 @@
   "committee": [
     {
       "name": "Xi (James) Zheng",
+      "title": "Dr",
+      "position": "Associate Professor",
       "affiliation": "Macquarie University",
       "roles": "Program Chair; Finance Chair",
       "photo": "james-zheng.jpg"
     },
     {
       "name": "Xiao Cheng",
+      "title": "Dr",
+      "position": "Lecturer",
       "affiliation": "Macquarie University",
       "roles": "Program Chair; Finance Chair",
       "photo": "xiao-cheng.jpg"
     },
     {
       "name": "Yongqiang Tian",
+      "title": "Dr",
+      "position": "Lecturer",
       "affiliation": "Monash University",
       "roles": "Hackathon Chair",
       "photo": "yongqiang-tian.jpg"
     },
     {
       "name": "Guoxin Su",
+      "title": "Dr",
+      "position": "Senior Lecturer",
       "affiliation": "University of Wollongong",
       "roles": "Travel Award Chair",
       "photo": "guoxin-su.jpg"
     },
     {
       "name": "Hoa Khanh Dam",
+      "title": "Prof.",
+      "position": "Professor",
       "affiliation": "University of Wollongong",
       "roles": "D&I Chair; Industry Chair; Venue and Catering Chair",
       "photo": "hoa-khanh-dam.jpg"
     },
     {
       "name": "James Hoang",
+      "title": "Dr",
+      "position": "Research Scientist",
       "affiliation": "CSIRO Data61",
       "roles": "Industry Chair",
       "photo": "james-hoang.jpg"
     },
     {
       "name": "Hong Jin Kang",
+      "title": "Dr",
+      "position": "Lecturer",
       "affiliation": "The University of Sydney",
       "roles": "Venue and Catering Chair",
       "photo": "hong-jin-kang.jpg"
     },
     {
       "name": "Long Bui",
+      "title": "",
+      "position": "",
       "affiliation": "University of Wollongong",
       "roles": "Web Chair",
       "photo": "long-bui.jpg"

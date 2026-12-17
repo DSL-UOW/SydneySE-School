@@ -298,7 +298,9 @@ def main():
 
     # Committee: the Confirmed organising committee, in sheet order
     committee = [
-        {"name": r.get("Name", ""), "affiliation": r.get("Affiliation", ""), "roles": r.get("Role(s)", ""),
+        {"name": r.get("Name", ""), "title": r.get("Title") or "",
+         "position": r.get("Position") or "",
+         "affiliation": r.get("Affiliation", ""), "roles": r.get("Role(s)", ""),
          "photo": PEOPLE_PHOTOS.get(r.get("Name", ""), "")}
         for r in sheet_rows(wb, "People")
         if r.get("Group") == "Organising committee" and r.get("Status") == "Confirmed"
