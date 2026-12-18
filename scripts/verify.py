@@ -120,6 +120,10 @@ def main():
     check(n(r'class="day-panel"') == 2 and html.count("day-panel") and
           re.search(r'class="day-panel"[^>]*hidden', html) is not None, "one day panel starts hidden")
     check('class="quest"' in html, "hackathon main quest in a box")
+    check('address:<a' not in html and 'email address: <a href="mailto:' in html,
+          "email address keeps the space after the colon")
+    check(n(r'<colgroup>') == 2 and 'class="c-t"' in html,
+          "programme tables declare fixed column widths", n(r'<colgroup>'))
     check(n(r'class="title"') == len(content["committee"]), "committee title shown under each name",
           n(r'class="title"'))
     check(n(r'class="price-card"') == len(content["registration"]["fee_cards"]),

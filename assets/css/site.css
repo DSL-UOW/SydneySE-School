@@ -240,3 +240,18 @@
 
 /* Hero: the "Beyond Prompt and Harness Engineering:" part reads as a smaller kicker. */
 .hero .hero-kicker{display:block;font-size:.52em;font-weight:400;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.9);margin-bottom:.22em;font-variation-settings:"opsz" 24}
+
+/* Anchors to the key-details card: it is a div, not a section, so the
+   section rule above does not reach it and the sticky header covered it. */
+#details{scroll-margin-top:96px}
+
+/* A long email address has no break chance and overflows a 320 px screen. */
+a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Same column widths on both programme tabs. Auto layout resized the
+   columns when the Day 2 text had a different shape. */
+table.sched{table-layout:fixed}
+table.sched .c-t{width:12%}
+table.sched .c-s{width:39%}
+table.sched .c-sp{width:36%}
+table.sched .c-ch{width:13%}

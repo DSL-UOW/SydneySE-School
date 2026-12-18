@@ -365,9 +365,12 @@ def main():
             print(f"warning: workbook row not rendered yet: {section} / {block}", file=sys.stderr)
 
     # Make the shared organiser inbox a clickable mailto link wherever it shows.
+    # A colon glued to the address ("address:name@...") is one unbreakable
+    # word, so it reads badly and overflows a narrow screen. Put a space back.
     email = "trustworthyai.school2027@gmail.com"
     def link_emails(obj):
         if isinstance(obj, str):
+            obj = re.sub(r":(?=" + re.escape(email) + r")", ": ", obj)
             return obj.replace(email, f'<a href="mailto:{email}">{email}</a>')
         if isinstance(obj, dict):
             return {k: link_emails(v) for k, v in obj.items()}

@@ -38,6 +38,7 @@
       a.addEventListener('click', function () {
         document.body.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
       });
     });
   }
